@@ -1,0 +1,86 @@
+scenario:
+  id: s1_emergency_brake_bf
+  name: Emergency Brake Warning (boucle fermée)
+its_station:
+  station_type: 5
+  services:
+    cam: true
+    denm: true
+    cpm: false
+    mcm: false
+  denm_causes:
+  - emergency_brake
+cam:
+  t_gen_cam_min: 0.1
+  t_gen_cam_max: 1.0
+  heading_threshold: 4.0
+  position_threshold: 4.0
+  speed_threshold: 0.5
+  vehicle_length: 4.5
+  vehicle_width: 1.8
+denm:
+  emergency_brake_decel: -4.0
+  stationary_speed: 0.5
+  slow_vehicle_speed: 5.0
+  repetition_duration: 10.0
+  repetition_interval: 0.1
+  relevance_distance: 500.0
+sensors:
+- type: 10
+  fov_h: 360
+  range: 100
+  offset_z: 1.5
+boucle_fermee:
+  carte: Town01
+  synchronisation: stricte
+  vehicules:
+    vehicule_A:
+      station_id: 1001
+      role: emetteur
+    vehicule_B:
+      station_id: 1002
+      role: suiveur
+  conduite:
+    vitesse_kmh: 50.0
+    destination:
+      x: 300.0
+      y: -133.4
+    pilotage: direct
+    depart:
+      attendre_pret: true
+      signal_pret: /carla/{vehicule}/next_target
+      type_signal_pret: visualization_msgs/msg/Marker
+      consigne_sonde_kmh: 0.005
+      delai_max_s: 30.0
+      stabilisation_s: 0.5
+      decalage_max_s: 0.35
+    avoid_risk: true
+  communication:
+    reseau: ideal
+    mode: diffusion
+    portee_m: 300.0
+    delai_ms: 0
+    simu5g:
+      port: 5555
+      decalage:
+        x: 50.0
+        y: 50.0
+      messages: simu5g
+      configuration: ''
+      diffusion: multicast
+      delai_perte_s: 1.0
+  reaction:
+    active: true
+    causes:
+    - EMERGENCY_BRAKE
+    frein: 1.0
+    distance_max_m: 150.0
+    largeur_m: 6.0
+    temps_reaction_ms: 0
+  evenement:
+    type: freinage_urgence
+    vehicule: vehicule_A
+    quand:
+      vitesse_min_kmh: 45.0
+      pendant_s: 3.0
+    frein: 1.0

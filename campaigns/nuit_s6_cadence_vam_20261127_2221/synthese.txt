@@ -1,0 +1,107 @@
+Campagne « nuit_s6_cadence_vam » — scénario s6 — 28/11/2026 02:04
+Dossier : ~/its_v2x_framework/boucle_fermee/resultats/campagnes/nuit_s6_cadence_vam_20261127_2221
+
+=== radio_normale_1s — référence, radio par défaut, un VAM par seconde
+  réglages : {'vam.t_gen_vam_max': 1.0, 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g, configuration V2xLive
+  essais valides : 80 ; écartés : 0
+  collisions : 0 sur 80 (0 %)
+  distance_min_m : moyenne 17.45, écart-type 0.87, de 11.85 à 19.43  (80 essais)
+  vam_taux_reception : moyenne 98.75, écart-type 5.39, de 68.8 à 100  (80 essais)
+  vam_premier_apres_evenement_ms : moyenne 320.00, écart-type 156.42, de 0 à 1050  (80 essais)
+  decision_ms : moyenne 671.88, écart-type 62.06, de 550 à 1100  (80 essais)
+  marge_a_la_decision_s : moyenne 2.32, écart-type 0.06, de 1.89 à 2.44  (80 essais)
+  distance_arret_a_la_ligne_m : moyenne 17.45, écart-type 0.87, de 11.85 à 19.43  (80 essais)
+  vam_emis : moyenne 15.91, écart-type 0.28, de 15 à 16  (80 essais)
+  vam_delai_moyen_ms : moyenne 20.04, écart-type 0.58, de 19 à 22.62  (80 essais)
+  cam_taux_reception : moyenne 93.75, écart-type 11.49, de 43.9 à 100  (80 essais)
+  indicateurs du catalogue :
+    Réception des VAM (cible > 95 %) : atteint dans 75 essais sur 80
+    Latence d'alerte (VAM émis -> décision) (cible < 100 ms) : atteint dans 0 essais sur 80
+    Collision évitée (cible vrai) : atteint dans 80 essais sur 80
+    Confiance de détection (fusion VAM + capteurs) (cible > 0.9) : non mesurable
+    Taux de fausses alertes (cible < 5 %) : non mesurable
+
+=== limite_1s — Radio_Limite, un VAM par seconde
+  réglages : {'vam.t_gen_vam_max': 1.0, 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g, configuration Radio_Limite
+  essais valides : 80 ; écartés : 0
+  collisions : 15 sur 80 (19 %)
+  distance_min_m : moyenne 9.42, écart-type 7.35, de 1.14 à 19.48  (80 essais)
+  vitesse_impact_kmh : moyenne 43.58, écart-type 11.84, de 14.1 à 50  (15 essais)
+  vam_taux_reception : moyenne 53.65, écart-type 10.08, de 16.7 à 81.2  (80 essais)
+  vam_premier_apres_evenement_ms : moyenne 1153.75, écart-type 823.23, de 0 à 3050  (80 essais)
+  decision_ms : moyenne 1362.03, écart-type 698.54, de 550 à 2700  (79 essais)
+  marge_a_la_decision_s : moyenne 1.63, écart-type 0.70, de 0.29 à 2.44  (79 essais)
+  distance_arret_a_la_ligne_m : moyenne 8.15, écart-type 9.49, de -10.91 à 19.48  (79 essais)
+  vam_emis : moyenne 16.19, écart-type 0.73, de 15 à 18  (80 essais)
+  vam_delai_moyen_ms : moyenne 16.28, écart-type 0.35, de 16 à 17.67  (80 essais)
+  cam_taux_reception : moyenne 37.03, écart-type 7.83, de 5.2 à 47.4  (80 essais)
+  indicateurs du catalogue :
+    Réception des VAM (cible > 95 %) : atteint dans 0 essais sur 80
+    Latence d'alerte (VAM émis -> décision) (cible < 100 ms) : atteint dans 0 essais sur 79
+    Collision évitée (cible vrai) : atteint dans 65 essais sur 80
+    Confiance de détection (fusion VAM + capteurs) (cible > 0.9) : non mesurable
+    Taux de fausses alertes (cible < 5 %) : non mesurable
+
+=== limite_500ms — Radio_Limite, un VAM toutes les 500 ms
+  réglages : {'vam.t_gen_vam_max': 0.5, 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g, configuration Radio_Limite
+  essais valides : 80 ; écartés : 0
+  collisions : 13 sur 80 (16 %)
+  distance_min_m : moyenne 11.02, écart-type 6.41, de 1.12 à 19.48  (80 essais)
+  vitesse_impact_kmh : moyenne 35.03, écart-type 7.94, de 14.1 à 43.3  (13 essais)
+  vam_taux_reception : moyenne 51.76, écart-type 7.67, de 34.5 à 71.4  (80 essais)
+  vam_premier_apres_evenement_ms : moyenne 926.88, écart-type 688.74, de 0 à 2350  (80 essais)
+  decision_ms : moyenne 1190.62, écart-type 551.01, de 550 à 2400  (80 essais)
+  marge_a_la_decision_s : moyenne 1.80, écart-type 0.55, de 0.59 à 2.44  (80 essais)
+  distance_arret_a_la_ligne_m : moyenne 10.53, écart-type 7.27, de -5.76 à 19.48  (80 essais)
+  vam_emis : moyenne 28.93, écart-type 0.55, de 28 à 31  (80 essais)
+  vam_delai_moyen_ms : moyenne 16.28, écart-type 0.35, de 16 à 17.67  (80 essais)
+  cam_taux_reception : moyenne 37.53, écart-type 7.87, de 3.1 à 49  (80 essais)
+  indicateurs du catalogue :
+    Réception des VAM (cible > 95 %) : atteint dans 0 essais sur 80
+    Latence d'alerte (VAM émis -> décision) (cible < 100 ms) : atteint dans 0 essais sur 80
+    Collision évitée (cible vrai) : atteint dans 67 essais sur 80
+    Confiance de détection (fusion VAM + capteurs) (cible > 0.9) : non mesurable
+    Taux de fausses alertes (cible < 5 %) : non mesurable
+
+=== limite_200ms — Radio_Limite, un VAM toutes les 200 ms
+  réglages : {'vam.t_gen_vam_max': 0.2, 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g, configuration Radio_Limite
+  essais valides : 80 ; écartés : 0
+  collisions : 7 sur 80 (9 %)
+  distance_min_m : moyenne 12.72, écart-type 5.50, de 1.12 à 18.84  (80 essais)
+  vitesse_impact_kmh : moyenne 29.47, écart-type 9.20, de 14.1 à 41.8  (7 essais)
+  vam_taux_reception : moyenne 51.97, écart-type 7.68, de 26.1 à 79.4  (80 essais)
+  vam_premier_apres_evenement_ms : moyenne 699.38, écart-type 634.88, de 0 à 2250  (80 essais)
+  decision_ms : moyenne 1034.38, écart-type 439.69, de 550 à 2300  (80 essais)
+  marge_a_la_decision_s : moyenne 1.96, écart-type 0.44, de 0.69 à 2.44  (80 essais)
+  distance_arret_a_la_ligne_m : moyenne 12.60, écart-type 5.79, de -4.01 à 18.84  (80 essais)
+  vam_emis : moyenne 68.39, écart-type 0.52, de 67 à 69  (80 essais)
+  vam_delai_moyen_ms : moyenne 16.23, écart-type 0.28, de 15.97 à 17.68  (80 essais)
+  cam_taux_reception : moyenne 36.84, écart-type 7.55, de 0 à 47.4  (80 essais)
+  indicateurs du catalogue :
+    Réception des VAM (cible > 95 %) : atteint dans 0 essais sur 80
+    Latence d'alerte (VAM émis -> décision) (cible < 100 ms) : atteint dans 0 essais sur 80
+    Collision évitée (cible vrai) : atteint dans 73 essais sur 80
+    Confiance de détection (fusion VAM + capteurs) (cible > 0.9) : non mesurable
+    Taux de fausses alertes (cible < 5 %) : non mesurable
+
+=== limite_100ms — Radio_Limite, un VAM toutes les 100 ms
+  réglages : {'vam.t_gen_vam_max': 0.1, 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g, configuration Radio_Limite
+  essais valides : 80 ; écartés : 0
+  collisions : 4 sur 80 (5 %)
+  distance_min_m : moyenne 14.27, écart-type 4.84, de 1.13 à 19.48  (80 essais)
+  vitesse_impact_kmh : moyenne 30.32, écart-type 4.31, de 26.2 à 36.4  (4 essais)
+  vam_taux_reception : moyenne 50.07, écart-type 7.93, de 30.9 à 79.4  (80 essais)
+  vam_premier_apres_evenement_ms : moyenne 608.12, écart-type 552.98, de 0 à 2150  (80 essais)
+  decision_ms : moyenne 913.12, écart-type 378.10, de 550 à 2200  (80 essais)
+  marge_a_la_decision_s : moyenne 2.08, écart-type 0.38, de 0.79 à 2.44  (80 essais)
+  distance_arret_a_la_ligne_m : moyenne 14.23, écart-type 4.99, de -2.54 à 19.49  (80 essais)
+  vam_emis : moyenne 135.68, écart-type 0.47, de 135 à 136  (80 essais)
+  vam_delai_moyen_ms : moyenne 16.22, écart-type 0.20, de 15.99 à 16.8  (80 essais)
+  cam_taux_reception : moyenne 35.98, écart-type 7.85, de 3.2 à 45.8  (80 essais)
+  indicateurs du catalogue :
+    Réception des VAM (cible > 95 %) : atteint dans 0 essais sur 80
+    Latence d'alerte (VAM émis -> décision) (cible < 100 ms) : atteint dans 0 essais sur 80
+    Collision évitée (cible vrai) : atteint dans 76 essais sur 80
+    Confiance de détection (fusion VAM + capteurs) (cible > 0.9) : non mesurable
+    Taux de fausses alertes (cible < 5 %) : non mesurable
+

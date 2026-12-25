@@ -1,0 +1,175 @@
+scenario:
+  id: s1_emergency_brake_icc_bf
+  name: Emergency Brake Warning, forme ICC (boucle fermée)
+its_station:
+  station_type: 5
+  services:
+    cam: false
+    denm: false
+    cpm: false
+    mcm: false
+    vam: false
+  denm_causes:
+  - emergency_brake
+  - slow_vehicle
+  - stationary_vehicle
+cam:
+  t_gen_cam_min: 0.1
+  t_gen_cam_max: 1.0
+  heading_threshold: 4.0
+  position_threshold: 4.0
+  speed_threshold: 0.5
+  vehicle_length: 4.5
+  vehicle_width: 1.8
+denm:
+  emergency_brake_decel: -4.0
+  slow_vehicle_speed: 5.0
+  stationary_speed: 0.5
+  repetition_duration: 10.0
+  repetition_interval: 1.0
+  relevance_distance: 500.0
+boucle_fermee:
+  lanceur: scenario.launch.py
+  carte: Town01
+  synchronisation: libre
+  entites:
+    ego:
+      role: vehicule
+      modele: vehicle.tesla.model3
+      station_id: 1001
+      services:
+      - cam
+      - denm
+      depart:
+        x: 101.419
+        y: -133.415
+        z: 0.5
+        cap_deg: 0.0
+      conduite:
+        pilotage: carla
+        vitesse_kmh: 30.0
+        destination:
+          x: 334.8
+          y: -250.0
+  population:
+    vehicules:
+      nombre: 19
+      prefixe: vehicule_
+      premier_station_id: 1101
+      modeles:
+      - vehicle.audi.a2
+      - vehicle.toyota.prius
+      - vehicle.nissan.micra
+      - vehicle.seat.leon
+      - vehicle.mini.cooper_s
+      entite:
+        role: vehicule
+        conduite:
+          pilotage: carla
+  placement:
+    graine: 0
+    distance_min_m: 8.0
+    hauteur_m: 0.3
+  agent_conduite:
+    paquet: carla_ad_agent
+    executable: ad_agent
+    consigne_vitesse: /carla/{vehicule}/target_speed
+    unite_consigne: m/s
+    consigne_sortie: /carla/{vehicule}/speed_command
+    parametres:
+      avoid_risk: true
+      use_sim_time: true
+  capteurs_par_role:
+    vehicule:
+    - type: sensor.other.gnss
+      id: gnss
+      spawn_point:
+        x: 1.0
+        y: 0.0
+        z: 2.0
+    - type: sensor.other.imu
+      id: imu
+      spawn_point:
+        x: 0.0
+        y: 0.0
+        z: 1.0
+        roll: 0.0
+        pitch: 0.0
+        yaw: 0.0
+    - type: sensor.other.collision
+      id: collision
+      spawn_point:
+        x: 0.0
+        y: 0.0
+        z: 0.0
+    - type: sensor.pseudo.tf
+      id: tf
+    - type: sensor.pseudo.odom
+      id: odometry
+    - type: sensor.pseudo.speedometer
+      id: speedometer
+    - type: actor.pseudo.control
+      id: control
+  planification_locale:
+    Kp_lateral: 0.9
+    Ki_lateral: 0.0
+    Kd_lateral: 0.0
+    Kp_longitudinal: 0.206
+    Ki_longitudinal: 0.0206
+    Kd_longitudinal: 0.515
+  depart:
+    attendre_pret: true
+    signal_pret: /carla/{vehicule}/next_target
+    type_signal_pret: visualization_msgs/msg/Marker
+    consigne_sonde_kmh: 0.005
+    delai_max_s: 30.0
+    stabilisation_s: 0.5
+    tolerance_itineraire_m: 40.0
+    accepter_itineraire_apres_s: 10.0
+  fin:
+    duree_max_s: 180.0
+    delai_reel_max_s: 7200
+    apres_arrivee_s: 3.0
+    arrivee_m: 15.0
+  mesures:
+    feu_proche_m: 30.0
+    vehicule_devant_m: 30.0
+    detail_arrets:
+    - ego
+    colonnes_ecarts: false
+  indicateurs:
+  - nom: Aucune collision
+    mesure: aucune_collision
+    cible: vrai
+  - nom: Tous les véhicules ont roulé
+    mesure: tous_roulent
+    cible: vrai
+  visualisation:
+    enregistrer: false
+    camera:
+      mode: suivre
+      entite: ego
+      distance_m: 9.0
+      hauteur_m: 4.0
+      inclinaison_deg: -15.0
+  communication:
+    reseau: ideal
+    types_messages:
+    - cam
+    - denm
+    journal_messages: false
+    portee_m: 300
+    delai_ms: 0
+    tailles_octets:
+      cam: 400
+      denm: 500
+    simu5g:
+      port: 5555
+      decalage:
+        x: 50
+        y: 50
+      messages: simu5g
+      debut: depart
+      configuration: ''
+      diffusion: multicast
+      delai_perte_s: 10.0

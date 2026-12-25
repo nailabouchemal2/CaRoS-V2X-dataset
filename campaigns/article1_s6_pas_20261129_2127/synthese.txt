@@ -1,0 +1,63 @@
+Campagne « article1_s6_pas » — scénario s6 — 29/11/2026 21:47
+Dossier : ~/its_v2x_framework/boucle_fermee/resultats/campagnes/article1_s6_pas_20261129_2127
+
+=== pas_50ms — pas de 50 ms (référence)
+  réglages : {'boucle_fermee.simulation.pas_s': 0.05, 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g
+  essais valides : 10 ; écartés : 0
+  collisions : 0 sur 10 (0 %)
+  decision_ms : moyenne 675.00, écart-type 26.35, de 650 à 700  (10 essais)
+  latence_alerte_ms : moyenne 100.00, écart-type 0.00, de 100 à 100  (10 essais)
+  vam_premier_apres_evenement_ms : moyenne 375.00, écart-type 26.35, de 350 à 400  (10 essais)
+  marge_a_la_decision_s : moyenne 2.31, écart-type 0.03, de 2.29 à 2.34  (10 essais)
+  distance_arret_a_la_ligne_m : moyenne 17.31, écart-type 0.53, de 16.64 à 18.1  (10 essais)
+  distance_min_m : moyenne 17.31, écart-type 0.53, de 16.64 à 18.1  (10 essais)
+  vam_taux_reception : moyenne 100.00, écart-type 0.00, de 100 à 100  (10 essais)
+  pas_sautes : moyenne 0.30, écart-type 0.48, de 0 à 1  (10 essais)
+  simu5g_echange_moyen_ms : moyenne 0.99, écart-type 0.02, de 0.95 à 1.02  (10 essais)
+  indicateurs du catalogue :
+    Réception des VAM (cible > 95 %) : atteint dans 10 essais sur 10
+    Latence d'alerte (VAM émis -> décision) (cible < 100 ms) : atteint dans 0 essais sur 10
+    Collision évitée (cible vrai) : atteint dans 10 essais sur 10
+    Confiance de détection (fusion VAM + capteurs) (cible > 0.9) : non mesurable
+    Taux de fausses alertes (cible < 5 %) : non mesurable
+
+=== pas_20ms — pas de 20 ms
+  réglages : {'boucle_fermee.simulation.pas_s': 0.02, 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g
+  essais valides : 10 ; écartés : 0
+  collisions : 0 sur 10 (0 %)
+  decision_ms : moyenne 574.00, écart-type 25.03, de 540 à 600  (10 essais)
+  latence_alerte_ms : moyenne 40.00, écart-type 0.00, de 40 à 40  (10 essais)
+  vam_premier_apres_evenement_ms : moyenne 308.00, écart-type 23.48, de 280 à 340  (10 essais)
+  marge_a_la_decision_s : moyenne 2.42, écart-type 0.03, de 2.39 à 2.45  (10 essais)
+  distance_arret_a_la_ligne_m : moyenne 19.92, écart-type 0.34, de 19.34 à 20.36  (10 essais)
+  distance_min_m : moyenne 19.92, écart-type 0.34, de 19.34 à 20.36  (10 essais)
+  vam_taux_reception : moyenne 97.24, écart-type 5.82, de 85.7 à 100  (10 essais)
+  pas_sautes : moyenne 0.10, écart-type 0.32, de 0 à 1  (10 essais)
+  simu5g_echange_moyen_ms : moyenne 0.70, écart-type 0.01, de 0.68 à 0.73  (10 essais)
+  indicateurs du catalogue :
+    Réception des VAM (cible > 95 %) : atteint dans 8 essais sur 10
+    Latence d'alerte (VAM émis -> décision) (cible < 100 ms) : atteint dans 10 essais sur 10
+    Collision évitée (cible vrai) : atteint dans 10 essais sur 10
+    Confiance de détection (fusion VAM + capteurs) (cible > 0.9) : non mesurable
+    Taux de fausses alertes (cible < 5 %) : non mesurable
+
+=== pas_10ms — pas de 10 ms
+  réglages : {'boucle_fermee.simulation.pas_s': 0.01, 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g
+  essais valides : 10 ; écartés : 0
+  collisions : 0 sur 10 (0 %)
+  decision_ms : moyenne 545.00, écart-type 11.79, de 520 à 560  (10 essais)
+  latence_alerte_ms : moyenne 30.00, écart-type 0.00, de 30 à 30  (10 essais)
+  vam_premier_apres_evenement_ms : moyenne 286.00, écart-type 12.65, de 260 à 300  (10 essais)
+  marge_a_la_decision_s : moyenne 2.61, écart-type 0.02, de 2.57 à 2.66  (10 essais)
+  distance_arret_a_la_ligne_m : moyenne 20.94, écart-type 0.32, de 20.46 à 21.53  (10 essais)
+  distance_min_m : moyenne 20.94, écart-type 0.32, de 20.46 à 21.53  (10 essais)
+  vam_taux_reception : moyenne 100.00, écart-type 0.00, de 100 à 100  (10 essais)
+  pas_sautes : moyenne 0.00, écart-type 0.00, de 0 à 0  (10 essais)
+  simu5g_echange_moyen_ms : moyenne 0.60, écart-type 0.01, de 0.59 à 0.62  (10 essais)
+  indicateurs du catalogue :
+    Réception des VAM (cible > 95 %) : atteint dans 10 essais sur 10
+    Latence d'alerte (VAM émis -> décision) (cible < 100 ms) : atteint dans 10 essais sur 10
+    Collision évitée (cible vrai) : atteint dans 10 essais sur 10
+    Confiance de détection (fusion VAM + capteurs) (cible > 0.9) : non mesurable
+    Taux de fausses alertes (cible < 5 %) : non mesurable
+

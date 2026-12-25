@@ -1,0 +1,67 @@
+Campagne « essai_article1 » — scénario s1_icc — 29/11/2026 16:12
+Dossier : ~/its_v2x_framework/boucle_fermee/resultats/campagnes/essai_article1_20261129_1609
+
+=== n4_cqi4
+  réglages : {'boucle_fermee.population.vehicules.nombre': 4, 'boucle_fermee.fin.duree_max_s': 60.0, 'boucle_fermee.communication.simu5g.delai_perte_s': 10.0, 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g, configuration ICC_CQI4
+  essais valides : 1 ; écartés : 0
+  collisions : 0 sur 1 (0 %)
+  nb_stations : moyenne 5.00, écart-type —, de 5 à 5  (1 essais)
+  vitesse_simulation : moyenne 3.06, écart-type —, de 3.06 à 3.06  (1 essais)
+  pas_reel_ms : moyenne 16.30, écart-type —, de 16.3 à 16.3  (1 essais)
+  pas_sautes : moyenne 0.00, écart-type —, de 0 à 0  (1 essais)
+  simu5g_echange_moyen_ms : moyenne 2.20, écart-type —, de 2.2 à 2.2  (1 essais)
+  radio_denm_recus : moyenne 216.00, écart-type —, de 216 à 216  (1 essais)
+  radio_denm_attendus : moyenne 216.00, écart-type —, de 216 à 216  (1 essais)
+  radio_denm_delai_moyen_ms : moyenne 29.13, écart-type —, de 29.13 à 29.13  (1 essais)
+  indicateurs du catalogue :
+    Aucune collision (cible vrai) : atteint dans 1 essais sur 1
+    Tous les véhicules ont roulé (cible vrai) : atteint dans 1 essais sur 1
+
+=== n4_cqi7
+  réglages : {'boucle_fermee.population.vehicules.nombre': 4, 'boucle_fermee.fin.duree_max_s': 60.0, 'boucle_fermee.communication.simu5g.delai_perte_s': 10.0, 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g, configuration ICC_CQI7
+  essais valides : 1 ; écartés : 0
+  collisions : 0 sur 1 (0 %)
+  nb_stations : moyenne 5.00, écart-type —, de 5 à 5  (1 essais)
+  vitesse_simulation : moyenne 3.18, écart-type —, de 3.18 à 3.18  (1 essais)
+  pas_reel_ms : moyenne 15.70, écart-type —, de 15.7 à 15.7  (1 essais)
+  pas_sautes : moyenne 0.00, écart-type —, de 0 à 0  (1 essais)
+  simu5g_echange_moyen_ms : moyenne 2.23, écart-type —, de 2.23 à 2.23  (1 essais)
+  radio_denm_recus : moyenne 199.00, écart-type —, de 199 à 199  (1 essais)
+  radio_denm_attendus : moyenne 200.00, écart-type —, de 200 à 200  (1 essais)
+  radio_denm_delai_moyen_ms : moyenne 33.70, écart-type —, de 33.7 à 33.7  (1 essais)
+  indicateurs du catalogue :
+    Aucune collision (cible vrai) : atteint dans 1 essais sur 1
+    Tous les véhicules ont roulé (cible vrai) : atteint dans 1 essais sur 1
+
+=== n4_cqi10
+  réglages : {'boucle_fermee.population.vehicules.nombre': 4, 'boucle_fermee.fin.duree_max_s': 60.0, 'boucle_fermee.communication.simu5g.delai_perte_s': 10.0, 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g, configuration ICC_CQI10
+  essais valides : 1 ; écartés : 0
+  collisions : 0 sur 1 (0 %)
+  nb_stations : moyenne 5.00, écart-type —, de 5 à 5  (1 essais)
+  vitesse_simulation : moyenne 3.13, écart-type —, de 3.13 à 3.13  (1 essais)
+  pas_reel_ms : moyenne 15.90, écart-type —, de 15.9 à 15.9  (1 essais)
+  pas_sautes : moyenne 0.00, écart-type —, de 0 à 0  (1 essais)
+  simu5g_echange_moyen_ms : moyenne 2.14, écart-type —, de 2.14 à 2.14  (1 essais)
+  radio_denm_recus : moyenne 160.00, écart-type —, de 160 à 160  (1 essais)
+  radio_denm_attendus : moyenne 160.00, écart-type —, de 160 à 160  (1 essais)
+  radio_denm_delai_moyen_ms : moyenne 21.64, écart-type —, de 21.64 à 21.64  (1 essais)
+  indicateurs du catalogue :
+    Aucune collision (cible vrai) : atteint dans 1 essais sur 1
+    Tous les véhicules ont roulé (cible vrai) : atteint dans 1 essais sur 1
+
+=== n4_adaptatif
+  réglages : {'boucle_fermee.population.vehicules.nombre': 4, 'boucle_fermee.fin.duree_max_s': 60.0, 'boucle_fermee.communication.simu5g.delai_perte_s': 10.0, 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g, configuration ICC_Adaptatif
+  essais valides : 1 ; écartés : 0
+  collisions : 0 sur 1 (0 %)
+  nb_stations : moyenne 5.00, écart-type —, de 5 à 5  (1 essais)
+  vitesse_simulation : moyenne 3.18, écart-type —, de 3.18 à 3.18  (1 essais)
+  pas_reel_ms : moyenne 15.70, écart-type —, de 15.7 à 15.7  (1 essais)
+  pas_sautes : moyenne 0.00, écart-type —, de 0 à 0  (1 essais)
+  simu5g_echange_moyen_ms : moyenne 2.14, écart-type —, de 2.14 à 2.14  (1 essais)
+  radio_denm_recus : moyenne 99.00, écart-type —, de 99 à 99  (1 essais)
+  radio_denm_attendus : moyenne 156.00, écart-type —, de 156 à 156  (1 essais)
+  radio_denm_delai_moyen_ms : moyenne 132.38, écart-type —, de 132.38 à 132.38  (1 essais)
+  indicateurs du catalogue :
+    Aucune collision (cible vrai) : atteint dans 1 essais sur 1
+    Tous les véhicules ont roulé (cible vrai) : atteint dans 1 essais sur 1
+
