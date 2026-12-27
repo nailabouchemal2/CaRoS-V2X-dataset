@@ -1,0 +1,90 @@
+Campagne « article1_s6_puissance » — scénario s6 — 25/12/2026 16:28
+Dossier : ~/carosv2x/boucle_fermee/resultats/campagnes/article1_s6_puissance_20261225_1535
+
+=== puissance_26dBm — Radio_Limite à 26 dBm, freinage par le PID
+  réglages : {'boucle_fermee.simulation.pas_s': 0.05, 'boucle_fermee.decision_vru.commande': 'consigne_vitesse', 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g, configuration Radio_Limite_26dBm
+  essais valides : 20 ; écartés : 0
+  collisions : 0 sur 20 (0 %)
+  distance_min_m : moyenne 16.44, écart-type 3.22, de 2.87 à 18.09  (20 essais)
+  decision_ms : moyenne 737.50, écart-type 227.62, de 650 à 1700  (20 essais)
+  arret_ms : moyenne 2345.00, écart-type 228.21, de 2200 à 3300  (20 essais)
+  vam_taux_reception : moyenne 85.34, écart-type 12.34, de 66.7 à 100  (20 essais)
+  vam_delai_moyen_ms : moyenne 15.05, écart-type 0.06, de 15 à 15.17  (20 essais)
+  pas_sautes : moyenne 0.10, écart-type 0.45, de 0 à 2  (20 essais)
+  indicateurs du catalogue :
+    Réception des VAM (cible > 95 %) : atteint dans 5 essais sur 20
+    Latence d'alerte (VAM émis -> décision) (cible < 100 ms) : atteint dans 0 essais sur 20
+    Collision évitée (cible vrai) : atteint dans 20 essais sur 20
+    Confiance de détection (fusion VAM + capteurs) (cible > 0.9) : non mesurable
+    Taux de fausses alertes (cible < 5 %) : non mesurable
+
+=== puissance_18dBm — Radio_Limite à 18 dBm, freinage par le PID
+  réglages : {'boucle_fermee.simulation.pas_s': 0.05, 'boucle_fermee.decision_vru.commande': 'consigne_vitesse', 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g, configuration Radio_Limite_18dBm
+  essais valides : 20 ; écartés : 0
+  collisions : 0 sur 20 (0 %)
+  distance_min_m : moyenne 14.79, écart-type 5.56, de 3.58 à 18.15  (20 essais)
+  decision_ms : moyenne 862.50, écart-type 404.54, de 650 à 1650  (20 essais)
+  arret_ms : moyenne 2460.00, écart-type 408.01, de 2200 à 3250  (20 essais)
+  vam_taux_reception : moyenne 71.84, écart-type 12.25, de 50 à 93.3  (20 essais)
+  vam_delai_moyen_ms : moyenne 15.15, écart-type 0.37, de 15 à 16.64  (20 essais)
+  pas_sautes : moyenne 0.00, écart-type 0.00, de 0 à 0  (20 essais)
+  indicateurs du catalogue :
+    Réception des VAM (cible > 95 %) : atteint dans 0 essais sur 20
+    Latence d'alerte (VAM émis -> décision) (cible < 100 ms) : atteint dans 0 essais sur 20
+    Collision évitée (cible vrai) : atteint dans 20 essais sur 20
+    Confiance de détection (fusion VAM + capteurs) (cible > 0.9) : non mesurable
+    Taux de fausses alertes (cible < 5 %) : non mesurable
+
+=== puissance_14dBm — Radio_Limite à 14 dBm, freinage par le PID
+  réglages : {'boucle_fermee.simulation.pas_s': 0.05, 'boucle_fermee.decision_vru.commande': 'consigne_vitesse', 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g, configuration Radio_Limite_14dBm
+  essais valides : 20 ; écartés : 0
+  collisions : 0 sur 20 (0 %)
+  distance_min_m : moyenne 14.84, écart-type 5.67, de 3.45 à 18.16  (20 essais)
+  decision_ms : moyenne 862.50, écart-type 410.99, de 650 à 1700  (20 essais)
+  arret_ms : moyenne 2457.50, écart-type 408.55, de 2200 à 3300  (20 essais)
+  vam_taux_reception : moyenne 69.52, écart-type 12.98, de 43.8 à 93.3  (20 essais)
+  vam_delai_moyen_ms : moyenne 15.10, écart-type 0.18, de 15 à 15.67  (20 essais)
+  pas_sautes : moyenne 0.00, écart-type 0.00, de 0 à 0  (20 essais)
+  indicateurs du catalogue :
+    Réception des VAM (cible > 95 %) : atteint dans 0 essais sur 20
+    Latence d'alerte (VAM émis -> décision) (cible < 100 ms) : atteint dans 0 essais sur 20
+    Collision évitée (cible vrai) : atteint dans 20 essais sur 20
+    Confiance de détection (fusion VAM + capteurs) (cible > 0.9) : non mesurable
+    Taux de fausses alertes (cible < 5 %) : non mesurable
+
+=== puissance_7dBm — Radio_Limite à 7 dBm, freinage par le PID
+  réglages : {'boucle_fermee.simulation.pas_s': 0.05, 'boucle_fermee.decision_vru.commande': 'consigne_vitesse', 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g, configuration Radio_Limite_7dBm
+  essais valides : 20 ; écartés : 0
+  collisions : 6 sur 20 (30 %)
+  vitesse_impact_kmh : moyenne 49.73, écart-type 0.34, de 49.3 à 50  (6 essais)
+  distance_min_m : moyenne 10.45, écart-type 8.03, de 1.11 à 18.09  (20 essais)
+  decision_ms : moyenne 1417.50, écart-type 921.57, de 650 à 2700  (20 essais)
+  arret_ms : moyenne 2987.50, écart-type 869.19, de 2200 à 4350  (20 essais)
+  vam_taux_reception : moyenne 56.29, écart-type 8.65, de 41.2 à 80  (20 essais)
+  vam_delai_moyen_ms : moyenne 15.15, écart-type 0.29, de 15 à 16.22  (20 essais)
+  pas_sautes : moyenne 0.00, écart-type 0.00, de 0 à 0  (20 essais)
+  indicateurs du catalogue :
+    Réception des VAM (cible > 95 %) : atteint dans 0 essais sur 20
+    Latence d'alerte (VAM émis -> décision) (cible < 100 ms) : atteint dans 0 essais sur 20
+    Collision évitée (cible vrai) : atteint dans 14 essais sur 20
+    Confiance de détection (fusion VAM + capteurs) (cible > 0.9) : non mesurable
+    Taux de fausses alertes (cible < 5 %) : non mesurable
+
+=== puissance_4dBm — Radio_Limite à 4 dBm, freinage par le PID
+  réglages : {'boucle_fermee.simulation.pas_s': 0.05, 'boucle_fermee.decision_vru.commande': 'consigne_vitesse', 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g, configuration Radio_Limite_4dBm
+  essais valides : 20 ; écartés : 0
+  collisions : 5 sur 20 (25 %)
+  vitesse_impact_kmh : moyenne 49.82, écart-type 0.29, de 49.3 à 50  (5 essais)
+  distance_min_m : moyenne 6.65, écart-type 6.70, de 1.12 à 18.1  (20 essais)
+  decision_ms : moyenne 1607.89, écart-type 706.18, de 650 à 2700  (19 essais)
+  arret_ms : moyenne 3194.74, écart-type 710.03, de 2200 à 4350  (19 essais)
+  vam_taux_reception : moyenne 53.12, écart-type 10.59, de 23.5 à 73.3  (20 essais)
+  vam_delai_moyen_ms : moyenne 15.12, écart-type 0.26, de 15 à 16.2  (20 essais)
+  pas_sautes : moyenne 0.00, écart-type 0.00, de 0 à 0  (20 essais)
+  indicateurs du catalogue :
+    Réception des VAM (cible > 95 %) : atteint dans 0 essais sur 20
+    Latence d'alerte (VAM émis -> décision) (cible < 100 ms) : atteint dans 0 essais sur 19
+    Collision évitée (cible vrai) : atteint dans 15 essais sur 20
+    Confiance de détection (fusion VAM + capteurs) (cible > 0.9) : non mesurable
+    Taux de fausses alertes (cible < 5 %) : non mesurable
+

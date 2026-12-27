@@ -1,19 +1,21 @@
-campaign,campaign_date,folder,runs_listed,kept,runs_kept,runs_valid,cases
-article1_s1_icc,20261129_1614,article1_s1_icc_20261129_1614,70,yes,70,70,n1_cqi4 | n4_cqi4 | n9_cqi4 | n9_cqi7 | n9_cqi10 | n9_adaptatif | n19_cqi4 | n19_cqi7 | n19_cqi10 | n19_adaptatif | n38_cqi4 | n38_cqi7 | n38_cqi10 | n38_adaptatif
-article1_s6_limite_pid,20261217_1644,article1_s6_limite_pid_20261217_1644,30,yes,30,30,vam_radio_limite
-article1_s6_pas,20261129_2127,article1_s6_pas_20261129_2127,30,yes,30,30,pas_50ms | pas_20ms | pas_10ms
-article1_s6_pid_controle,20261217_1504,article1_s6_pid_controle_20261217_1504,1,no (rerun later under the same name),0,0,
-article1_s6_pid_controle,20261217_1506,article1_s6_pid_controle_20261217_1506,1,no (rerun later under the same name),0,0,
-article1_s6_pid_controle,20261217_1507,article1_s6_pid_controle_20261217_1507,1,no (rerun later under the same name),0,0,
-article1_s6_pid_controle,20261217_1509,article1_s6_pid_controle_20261217_1509,1,no (rerun later under the same name),0,0,
-article1_s6_pid_controle,20261217_1607,article1_s6_pid_controle_20261217_1607,1,yes,1,1,pid_radio_normale
-article1_s6_puissance,20261218_1003,article1_s6_puissance_20261218_1003,100,yes,100,100,puissance_26dBm | puissance_18dBm | puissance_14dBm | puissance_7dBm | puissance_4dBm
-article1_s6_v2x,20261217_1016,article1_s6_v2x_20261217_1016,30,yes,30,30,sans_v2x | vam_radio_normale | vam_radio_limite
-article1_s6_v2x_pid,20261217_1610,article1_s6_v2x_pid_20261217_1610,30,yes,30,30,sans_v2x | vam_radio_normale | vam_radio_limite
-capture_s6,20261219_1303,capture_s6_20261219_1303,1,no (screen-capture test),0,0,
-capture_s6,20261219_1304,capture_s6_20261219_1304,0,no (screen-capture test),0,0,
-essai_article1,20261129_1609,essai_article1_20261129_1609,4,yes,4,4,n4_cqi4 | n4_cqi7 | n4_cqi10 | n4_adaptatif
-nuit_s6_cadence_vam,20261127_2221,nuit_s6_cadence_vam_20261127_2221,400,yes,400,400,radio_normale_1s | limite_1s | limite_500ms | limite_200ms | limite_100ms
-repetition_denm,20261127_1645,repetition_denm_20261127_1645,60,yes,60,60,sans_repetition | repetition_1s | repetition_100ms
-s6_vam,20261127_2149,s6_vam_20261127_2149,1,no (rerun later under the same name),0,0,
-s6_vam,20261127_2150,s6_vam_20261127_2150,30,yes,30,30,sans_v2x | vam_radio_normale | vam_radio_limite
+campaign,campaign_date,folder,runs_listed,kept,runs_kept,runs_valid,runs_discarded,code_commit,cases
+article1_s1_icc,20261225_1830,article1_s1_icc_20261225_1830,1,no (another run of the same campaign is kept),0,0,1,2c988d5cc1c9,
+article1_s1_icc,20261226_1811,article1_s1_icc_20261226_1811,70,yes,70,70,0,2c988d5cc1c9,n1_cqi4 | n4_cqi4 | n9_cqi4 | n9_cqi7 | n9_cqi10 | n9_adaptatif | n19_cqi4 | n19_cqi7 | n19_cqi10 | n19_adaptatif | n38_cqi4 | n38_cqi7 | n38_cqi10 | n38_adaptatif
+article1_s6_limite_pid,20261225_1414,article1_s6_limite_pid_20261225_1414,30,yes,30,30,0,2c988d5cc1c9,vam_radio_limite
+article1_s6_pas,20261225_1429,article1_s6_pas_20261225_1429,30,yes,30,30,0,2c988d5cc1c9,pas_50ms | pas_20ms | pas_10ms
+article1_s6_pid_controle,20261225_1208,article1_s6_pid_controle_20261225_1208,1,no (another run of the same campaign is kept),0,0,0,4ca5b2128240,
+article1_s6_pid_controle,20261225_1243,article1_s6_pid_controle_20261225_1243,1,no (another run of the same campaign is kept),0,0,0,107e0e817e90,
+article1_s6_pid_controle,20261225_1342,article1_s6_pid_controle_20261225_1342,1,yes,1,1,0,2c988d5cc1c9,pid_radio_normale
+article1_s6_puissance,20261225_1535,article1_s6_puissance_20261225_1535,100,yes,100,100,0,2c988d5cc1c9,puissance_26dBm | puissance_18dBm | puissance_14dBm | puissance_7dBm | puissance_4dBm
+article1_s6_v2x,20261225_1209,article1_s6_v2x_20261225_1209,27,no (another run of the same campaign is kept),0,0,0,4ca5b2128240,
+article1_s6_v2x,20261225_1244,article1_s6_v2x_20261225_1244,1,no (another run of the same campaign is kept),0,0,0,107e0e817e90,
+article1_s6_v2x,20261225_1343,article1_s6_v2x_20261225_1343,30,yes,30,30,0,2c988d5cc1c9,sans_v2x | vam_radio_normale | vam_radio_limite
+article1_s6_v2x_pid,20261225_1358,article1_s6_v2x_pid_20261225_1358,30,yes,30,30,0,2c988d5cc1c9,sans_v2x | vam_radio_normale | vam_radio_limite
+multimodal_s6_v2x,20261225_1247,multimodal_s6_v2x_20261225_1247,0,"no (multimodal pilot, kept apart (sensor recordings not included))",0,0,0,711931db4f0f,
+multimodal_s6_v2x,20261225_1248,multimodal_s6_v2x_20261225_1248,31,"no (multimodal pilot, kept apart (sensor recordings not included))",0,0,1,2c988d5cc1c9,
+nuit_s6_cadence_vam,20261225_1628,nuit_s6_cadence_vam_20261225_1628,232,no (another run of the same campaign is kept),0,0,1,2c988d5cc1c9,
+nuit_s6_cadence_vam,20261226_1440,nuit_s6_cadence_vam_20261226_1440,400,yes,400,400,0,2c988d5cc1c9,radio_normale_1s | limite_1s | limite_500ms | limite_200ms | limite_100ms
+repetition_denm,20261225_1503,repetition_denm_20261225_1503,60,yes,60,60,0,2c988d5cc1c9,sans_repetition | repetition_1s | repetition_100ms
+s6_vam,20261225_1448,s6_vam_20261225_1448,30,yes,30,30,0,2c988d5cc1c9,sans_v2x | vam_radio_normale | vam_radio_limite
+test_capteurs,20261225_1235,test_capteurs_20261225_1235,1,no (technical test),0,0,0,4ca5b2128240,
+test_capteurs,20261225_1242,test_capteurs_20261225_1242,1,no (technical test),0,0,0,4ca5b2128240,

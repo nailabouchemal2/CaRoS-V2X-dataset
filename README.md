@@ -1,6 +1,6 @@
 # CaRoS-V2X simulation dataset
 
-Generated on 2026-12-25 by `construire_dataset.py` from the campaign results of the CaRoS-V2X
+Generated on 2026-12-27 by `construire_dataset.py` from the campaign results of the CaRoS-V2X
 closed-loop co-simulation platform (CARLA – ROS 2 – Simu5G).
 
 All data are simulated. No real vehicle, person or location is involved.
@@ -9,15 +9,16 @@ All data are simulated. No real vehicle, person or location is involved.
 
 | File | Rows | Description |
 |---|---|---|
-| `runs.csv` | 785 | One row per run: campaign, case, seed, settings and measured outcomes |
-| `campaigns.csv` | 18 | One row per campaign found, kept or superseded |
-| `timeseries_s1.csv.gz` | 29064 | Time series of scenario `s1`, one row per simulation step and per run |
-| `timeseries_s1_icc.csv.gz` | 264006 | Time series of scenario `s1_icc`, one row per simulation step and per run |
-| `timeseries_s6.csv.gz` | 378270 | Time series of scenario `s6`, one row per simulation step and per run |
-| `messages.csv.gz` | 738127 | Radio trace: one row per V2X message and per recipient |
-| `steps.csv.gz` | 402340 | One row per exchange step with Simu5G |
-| `summaries.jsonl.gz` | 785 | Full summary of each run, one JSON object per line |
-| `campaigns/` | | Scenario files (`.yaml`) and summary of each kept campaign |
+| `runs.csv` | 781 | One row per run: campaign, case, seed, settings and measured outcomes |
+| `campaigns.csv` | 20 | One row per campaign found, kept or superseded |
+| `timeseries_s1.csv.gz` | 28986 | Time series of scenario `s1`, one row per simulation step and per run |
+| `timeseries_s1_icc.csv.gz` | 258955 | Time series of scenario `s1_icc`, one row per simulation step and per run |
+| `timeseries_s6.csv.gz` | 377877 | Time series of scenario `s6`, one row per simulation step and per run |
+| `messages.csv.gz` | 834864 | Radio trace: one row per V2X message and per recipient |
+| `steps.csv.gz` | 696780 | One row per exchange step with Simu5G |
+| `summaries.jsonl.gz` | 781 | Full summary of each run, one JSON object per line |
+| `message_contents.jsonl.gz` | 148268 | Full content of each emitted V2X message (CAM, DENM, VAM), one JSON object per line; `id` matches `messages.csv.gz` |
+| `campaigns/` | | Scenario files (`.yaml`), summary and code version (`version.json`) of each kept campaign |
 
 `run_id` links all tables. Column names are in French, as produced by the platform.
 
@@ -26,37 +27,42 @@ All data are simulated. No real vehicle, person or location is involved.
 | Scenario | Runs |
 |---|---|
 | `s1` | 60 |
-| `s1_icc` | 74 |
+| `s1_icc` | 70 |
 | `s6` | 651 |
+
+Only valid runs are included: runs discarded by the campaign runner (non-compliant start, simulator failure)
+are counted in `campaigns.csv` (`runs_discarded`) but not included.
 
 ## Campaigns
 
-| Campaign | Date | Runs kept | Valid | Kept |
-|---|---|---|---|---|
-| `article1_s1_icc` | 20261129_1614 | 70 | 70 | yes |
-| `article1_s6_limite_pid` | 20261217_1644 | 30 | 30 | yes |
-| `article1_s6_pas` | 20261129_2127 | 30 | 30 | yes |
-| `article1_s6_pid_controle` | 20261217_1504 | 0 | 0 | no (rerun later under the same name) |
-| `article1_s6_pid_controle` | 20261217_1506 | 0 | 0 | no (rerun later under the same name) |
-| `article1_s6_pid_controle` | 20261217_1507 | 0 | 0 | no (rerun later under the same name) |
-| `article1_s6_pid_controle` | 20261217_1509 | 0 | 0 | no (rerun later under the same name) |
-| `article1_s6_pid_controle` | 20261217_1607 | 1 | 1 | yes |
-| `article1_s6_puissance` | 20261218_1003 | 100 | 100 | yes |
-| `article1_s6_v2x` | 20261217_1016 | 30 | 30 | yes |
-| `article1_s6_v2x_pid` | 20261217_1610 | 30 | 30 | yes |
-| `capture_s6` | 20261219_1303 | 0 | 0 | no (screen-capture test) |
-| `capture_s6` | 20261219_1304 | 0 | 0 | no (screen-capture test) |
-| `essai_article1` | 20261129_1609 | 4 | 4 | yes |
-| `nuit_s6_cadence_vam` | 20261127_2221 | 400 | 400 | yes |
-| `repetition_denm` | 20261127_1645 | 60 | 60 | yes |
-| `s6_vam` | 20261127_2149 | 0 | 0 | no (rerun later under the same name) |
-| `s6_vam` | 20261127_2150 | 30 | 30 | yes |
+| Campaign | Date | Runs kept | Discarded | Code version | Kept |
+|---|---|---|---|---|---|
+| `article1_s1_icc` | 20261225_1830 | 0 | 1 | 2c988d5cc1c9 | no (another run of the same campaign is kept) |
+| `article1_s1_icc` | 20261226_1811 | 70 | 0 | 2c988d5cc1c9 | yes |
+| `article1_s6_limite_pid` | 20261225_1414 | 30 | 0 | 2c988d5cc1c9 | yes |
+| `article1_s6_pas` | 20261225_1429 | 30 | 0 | 2c988d5cc1c9 | yes |
+| `article1_s6_pid_controle` | 20261225_1208 | 0 | 0 | 4ca5b2128240 | no (another run of the same campaign is kept) |
+| `article1_s6_pid_controle` | 20261225_1243 | 0 | 0 | 107e0e817e90 | no (another run of the same campaign is kept) |
+| `article1_s6_pid_controle` | 20261225_1342 | 1 | 0 | 2c988d5cc1c9 | yes |
+| `article1_s6_puissance` | 20261225_1535 | 100 | 0 | 2c988d5cc1c9 | yes |
+| `article1_s6_v2x` | 20261225_1209 | 0 | 0 | 4ca5b2128240 | no (another run of the same campaign is kept) |
+| `article1_s6_v2x` | 20261225_1244 | 0 | 0 | 107e0e817e90 | no (another run of the same campaign is kept) |
+| `article1_s6_v2x` | 20261225_1343 | 30 | 0 | 2c988d5cc1c9 | yes |
+| `article1_s6_v2x_pid` | 20261225_1358 | 30 | 0 | 2c988d5cc1c9 | yes |
+| `multimodal_s6_v2x` | 20261225_1247 | 0 | 0 | 711931db4f0f | no (multimodal pilot, kept apart (sensor recordings not included)) |
+| `multimodal_s6_v2x` | 20261225_1248 | 0 | 1 | 2c988d5cc1c9 | no (multimodal pilot, kept apart (sensor recordings not included)) |
+| `nuit_s6_cadence_vam` | 20261225_1628 | 0 | 1 | 2c988d5cc1c9 | no (another run of the same campaign is kept) |
+| `nuit_s6_cadence_vam` | 20261226_1440 | 400 | 0 | 2c988d5cc1c9 | yes |
+| `repetition_denm` | 20261225_1503 | 60 | 0 | 2c988d5cc1c9 | yes |
+| `s6_vam` | 20261225_1448 | 30 | 0 | 2c988d5cc1c9 | yes |
+| `test_capteurs` | 20261225_1235 | 0 | 0 | 4ca5b2128240 | no (technical test) |
+| `test_capteurs` | 20261225_1242 | 0 | 0 | 4ca5b2128240 | no (technical test) |
 
 ## Columns
 
 **runs.csv**
 
-`run_id`, `campaign`, `campaign_date`, `cas`, `essai`, `graine`, `valide`, `motif`, `collision`, `cam_taux_reception`, `cam_delai_moyen_ms`, `denm_radio_perdus`, `pas_sautes`, `duree_reelle_s`, `scenario`, `etiquette`, `t0_simulation_s`, `reseau`, `duree_s`, `depart_conforme`, `depart_verifie`, `evenement_declenche`, `passage_dangereux`, `cam_emis`, `cam_recus`, `denm_emis`, `denm_recus`, `denm_taux_reception`, `denm_delai_moyen_ms`, `freinage_decide`, `pieton_alerte`, `pieton_arrete`, `collision_evitee`, `aucune_collision`, `nb_pas`, `nb_vehicules`, `nb_stations`, `vitesse_simulation`, `charge_1min`, `coeurs`, `memoire_totale_go`, `memoire_utilisee_go`, `pas_reel_ms`, `pas_suivis_pct`, `tous_arrives`, `tous_roulent`, `ecart_min_vehicules_m`, `denm_evenements`, `nb_arrets`, `simu5g_pas`, `simu5g_pas_sautes`, `simu5g_panne`, `simu5g_debut_radio`, `simu5g_echange_moyen_ms`, `radio_cam_emis`, `radio_cam_attendus`, `radio_cam_recus`, `radio_cam_perdus`, `radio_cam_delai_moyen_ms`, `radio_cam_delai_max_ms`, `radio_denm_emis`, `radio_denm_attendus`, `radio_denm_recus`, `radio_denm_perdus`, `radio_denm_delai_moyen_ms`, `radio_denm_delai_max_ms`, `distance_min_m`, `decision_ms`, `t_evenement_s`, `distance_a_la_ligne_m`, `vitesse_au_declenchement_kmh`, `cam_premier_apres_evenement_ms`, `vam_emis`, `vam_recus`, `vam_taux_reception`, `vam_delai_moyen_ms`, `vam_premier_apres_evenement_ms`, `latence_alerte_ms`, `marge_a_la_decision_s`, `arret_ms`, `distance_arret_a_la_ligne_m`, `alerte_pieton_ms`, `simu5g_age_pos_moyen_ms`, `simu5g_age_pos_max_ms`, `simu5g_age_pos_en_retard`, `simu5g_age_pos_n`, `radio_vam_emis`, `radio_vam_attendus`, `radio_vam_recus`, `radio_vam_perdus`, `radio_vam_delai_moyen_ms`, `radio_vam_delai_max_ms`, `vitesse_impact_kmh`, `t_collision_ms`, `passage_ms`, `vitesse_au_passage_kmh`, `ecart_lateral_au_passage_m`, `vitesse_relative_impact_kmh`, `ecart_final_m`, `ecart_au_freinage_m`, `depart_decalage_s`, `denm_emis_ms`, `denm_repetitions`, `denm_recu`, `denm_recu_ms`, `denm_delai_radio_ms`, `denm_rang_emission_recue`, `ralentit_ms`, `label_source`, `file_summary`, `file_timeseries`, `file_messages`, `file_steps`
+`run_id`, `campaign`, `campaign_date`, `cas`, `essai`, `graine`, `valide`, `motif`, `collision`, `cam_taux_reception`, `cam_delai_moyen_ms`, `denm_radio_perdus`, `pas_sautes`, `duree_reelle_s`, `scenario`, `etiquette`, `t0_simulation_s`, `reseau`, `duree_s`, `depart_conforme`, `depart_verifie`, `evenement_declenche`, `passage_dangereux`, `cam_emis`, `cam_recus`, `denm_emis`, `denm_recus`, `denm_taux_reception`, `denm_delai_moyen_ms`, `freinage_decide`, `pieton_alerte`, `pieton_arrete`, `collision_evitee`, `aucune_collision`, `nb_pas`, `nb_vehicules`, `nb_stations`, `vitesse_simulation`, `charge_1min`, `coeurs`, `memoire_totale_go`, `memoire_utilisee_go`, `pas_reel_ms`, `pas_suivis_pct`, `tous_arrives`, `tous_roulent`, `ecart_min_vehicules_m`, `denm_evenements`, `nb_arrets`, `simu5g_pas`, `simu5g_pas_sautes`, `simu5g_panne`, `simu5g_debut_radio`, `simu5g_echange_moyen_ms`, `simu5g_age_pos_moyen_ms`, `simu5g_age_pos_max_ms`, `simu5g_age_pos_en_retard`, `simu5g_age_pos_n`, `radio_cam_emis`, `radio_cam_attendus`, `radio_cam_recus`, `radio_cam_perdus`, `radio_cam_delai_moyen_ms`, `radio_cam_delai_max_ms`, `radio_denm_emis`, `radio_denm_attendus`, `radio_denm_recus`, `radio_denm_perdus`, `radio_denm_delai_moyen_ms`, `radio_denm_delai_max_ms`, `distance_min_m`, `decision_ms`, `t_evenement_s`, `distance_a_la_ligne_m`, `vitesse_au_declenchement_kmh`, `cam_premier_apres_evenement_ms`, `vam_emis`, `vam_recus`, `vam_taux_reception`, `vam_delai_moyen_ms`, `vam_premier_apres_evenement_ms`, `latence_alerte_ms`, `marge_a_la_decision_s`, `arret_ms`, `distance_arret_a_la_ligne_m`, `alerte_pieton_ms`, `radio_vam_emis`, `radio_vam_attendus`, `radio_vam_recus`, `radio_vam_perdus`, `radio_vam_delai_moyen_ms`, `radio_vam_delai_max_ms`, `vitesse_impact_kmh`, `passage_ms`, `vitesse_au_passage_kmh`, `ecart_lateral_au_passage_m`, `t_collision_ms`, `vitesse_relative_impact_kmh`, `ecart_final_m`, `ecart_au_freinage_m`, `depart_decalage_s`, `denm_emis_ms`, `denm_repetitions`, `denm_recu`, `denm_recu_ms`, `denm_delai_radio_ms`, `denm_rang_emission_recue`, `ralentit_ms`, `code_commit`, `label_source`, `file_summary`, `file_timeseries`, `file_messages`, `file_steps`, `file_contents`
 
 **timeseries_s1.csv.gz**
 
@@ -80,9 +86,10 @@ All data are simulated. No real vehicle, person or location is involved.
 
 ## Known limitations
 
-- The version of the platform code is not recorded in these runs; the campaign date is the only link to it.
+- The version of the platform code (Git commit) is given per campaign when it was recorded (`code_commit`); otherwise the campaign date is the only link to it.
+- Message contents are available for 751 of 781 runs.
 - Radio traces are stored under the run label only: when a label was reused, the latest trace is the one kept.
-- A per-message radio trace exists for 275 of 785 runs. Earlier campaigns were run before the platform
+- A per-message radio trace exists for 751 of 781 runs. Earlier campaigns were run before the platform
   recorded it; their radio indicators are available as aggregates in `runs.csv` and in the summaries.
 - For the earliest campaign format, the run label is rebuilt from campaign, case and run number (`label_source`).
 - Runs outside campaigns (manual tests) and screen-capture campaigns are not included.

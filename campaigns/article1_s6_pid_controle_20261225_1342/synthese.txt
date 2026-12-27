@@ -1,0 +1,18 @@
+Campagne « article1_s6_pid_controle » — scénario s6 — 25/12/2026 13:43
+Dossier : ~/carosv2x/boucle_fermee/resultats/campagnes/article1_s6_pid_controle_20261225_1342
+
+=== pid_radio_normale — radio par défaut, freinage par le PID du planificateur local
+  réglages : {'boucle_fermee.simulation.pas_s': 0.05, 'boucle_fermee.decision_vru.commande': 'consigne_vitesse', 'boucle_fermee.visualisation.enregistrer': False} ; réseau simu5g, configuration V2xLive
+  essais valides : 1 ; écartés : 0
+  collisions : 0 sur 1 (0 %)
+  distance_arret_a_la_ligne_m : moyenne 18.03, écart-type —, de 18.03 à 18.03  (1 essais)
+  decision_ms : moyenne 650.00, écart-type —, de 650 à 650  (1 essais)
+  arret_ms : moyenne 2250.00, écart-type —, de 2250 à 2250  (1 essais)
+  latence_alerte_ms : moyenne 100.00, écart-type —, de 100 à 100  (1 essais)
+  indicateurs du catalogue :
+    Réception des VAM (cible > 95 %) : atteint dans 1 essais sur 1
+    Latence d'alerte (VAM émis -> décision) (cible < 100 ms) : atteint dans 0 essais sur 1
+    Collision évitée (cible vrai) : atteint dans 1 essais sur 1
+    Confiance de détection (fusion VAM + capteurs) (cible > 0.9) : non mesurable
+    Taux de fausses alertes (cible < 5 %) : non mesurable
+
