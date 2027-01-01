@@ -11,7 +11,8 @@ identifiers were renamed, so that each campaign name starts with its scenario.
 
 - **Author:** Naila Bouchemal, LyRIDS, ECE Engineering School, Paris, France — ORCID [0000-0001-8294-9276](https://orcid.org/0000-0001-8294-9276)
 - **License:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE)
-- **How to cite:** see [`CITATION.cff`](CITATION.cff)
+- **DOI (all versions):** [10.5281/zenodo.25873424](https://doi.org/10.5281/zenodo.25873424)
+- **How to cite:** Bouchemal, N. (2027). *CaRoS-V2X simulation dataset* [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25873424 — see also [`CITATION.cff`](CITATION.cff)
 - **Column meanings and units:** see [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md)
 
 ## Platform and scenarios

@@ -1,0 +1,15 @@
+{
+  "upload_type": "dataset",
+  "title": "CaRoS-V2X simulation dataset",
+  "description": "Simulated runs of the CaRoS-V2X closed-loop co-simulation platform (CARLA, ROS 2, Simu5G): 781 runs over three V2X road-safety scenarios, with run-level outcomes, time series, per-message radio traces and the content of the emitted CAM, DENM and VAM messages.",
+  "creators": [
+    {
+      "name": "Bouchemal, Naila",
+      "affiliation": "LyRIDS, ECE Engineering School, Paris, France",
+      "orcid": "0000-0001-8294-9276"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": ["V2X", "co-simulation", "CARLA", "ROS 2", "Simu5G", "NR sidelink", "CAM", "DENM", "VAM", "vulnerable road user"]
+}
