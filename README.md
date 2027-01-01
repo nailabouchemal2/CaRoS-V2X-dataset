@@ -1,10 +1,13 @@
 # CaRoS-V2X simulation dataset
 
-**Version 3** — generated on 2026-12-27 by `construire_dataset.py` (script of the CaRoS-V2X platform,
+**Version 3.1** — generated on 2026-12-27 by `construire_dataset.py` (script of the CaRoS-V2X platform,
 not included here) from the campaign results of the CaRoS-V2X closed-loop co-simulation platform
 (CARLA – ROS 2 – Simu5G).
 
 All data are simulated. No real vehicle, person or location is involved.
+
+Version 3.1 contains the same runs and the same values as version 3. Only the scenario and campaign
+identifiers were renamed, so that each campaign name starts with its scenario.
 
 - **Author:** Naila Bouchemal, LyRIDS, ECE Engineering School, Paris, France — ORCID [0000-0001-8294-9276](https://orcid.org/0000-0001-8294-9276)
 - **License:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE)
@@ -18,12 +21,12 @@ ROS 2 (one ETSI ITS station per actor, decision and control applications) and Si
 (radio link). What a station receives over the radio changes what the vehicle does.
 
 All runs use the CARLA map `Town01`. The simulation step is 50 ms, except in the campaign
-`article1_s6_pas`, which compares 50, 20 and 10 ms.
+`s6_pas`, which compares 50, 20 and 10 ms.
 
 | Scenario | Name | Actors | What happens |
 |---|---|---|---|
 | `s1` | Emergency Brake Warning | `vehicule_A` (emitter), `vehicule_B` (follower), 50 km/h | A brakes hard and sends a DENM; B brakes when it receives it |
-| `s1_icc` | Emergency Brake Warning, dense traffic | `ego` at 30 km/h and 1 to 38 other vehicles, 180 s | All vehicles send CAM (400 bytes) and DENM (500 bytes); load and radio quality are varied |
+| `s1_dense` | Emergency Brake Warning, dense traffic | `ego` at 30 km/h and 1 to 38 other vehicles, 180 s | All vehicles send CAM (400 bytes) and DENM (500 bytes); load and radio quality are varied |
 | `s6` | Vulnerable road user protection | `ego` at 50 km/h, one pedestrian (`pieton`) | The pedestrian crosses ahead of the vehicle and sends VAM (300 bytes); the vehicle decides to brake from the VAM it receives |
 
 Software versions: CARLA 0.9.16 with its ROS bridge, ROS 2 Humble and Python 3.10 (Ubuntu 22.04
@@ -34,15 +37,15 @@ What each kept campaign varies:
 
 | Campaign | Scenario | Varied setting (cases) |
 |---|---|---|
-| `article1_s1_icc` | `s1_icc` | Number of other vehicles (1, 4, 9, 19, 38) and channel quality (CQI 4, 7, 10, adaptive) |
-| `repetition_denm` | `s1` | DENM repetition: none, every 1 s, every 100 ms |
-| `article1_s6_v2x`, `s6_vam` | `s6` | Without V2X, VAM on the default radio, VAM on a degraded radio |
-| `article1_s6_v2x_pid` | `s6` | Same three cases, braking applied through the speed controller (PID) |
-| `article1_s6_limite_pid` | `s6` | Degraded radio, braking through the speed controller |
-| `article1_s6_pid_controle` | `s6` | Single control run on the default radio |
-| `article1_s6_puissance` | `s6` | Transmit power: 26, 18, 14, 7 and 4 dBm |
-| `article1_s6_pas` | `s6` | Simulation step: 50, 20 and 10 ms |
-| `nuit_s6_cadence_vam` | `s6` | VAM period (1 s, 500 ms, 200 ms, 100 ms) on a degraded radio, and 1 s on the default radio |
+| `s1_dense` | `s1_dense` | Number of other vehicles (1, 4, 9, 19, 38) and channel quality (CQI 4, 7, 10, adaptive) |
+| `s1_repetition_denm` | `s1` | DENM repetition: none, every 1 s, every 100 ms |
+| `s6_v2x`, `s6_vam` | `s6` | Without V2X, VAM on the default radio, VAM on a degraded radio |
+| `s6_v2x_pid` | `s6` | Same three cases, braking applied through the speed controller (PID) |
+| `s6_limite_pid` | `s6` | Degraded radio, braking through the speed controller |
+| `s6_pid_controle` | `s6` | Single control run on the default radio |
+| `s6_puissance` | `s6` | Transmit power: 26, 18, 14, 7 and 4 dBm |
+| `s6_pas` | `s6` | Simulation step: 50, 20 and 10 ms |
+| `s6_cadence_vam` | `s6` | VAM period (1 s, 500 ms, 200 ms, 100 ms) on a degraded radio, and 1 s on the default radio |
 
 ## Content
 
@@ -51,7 +54,7 @@ What each kept campaign varies:
 | `runs.csv` | 781 | One row per run: campaign, case, seed, settings and measured outcomes |
 | `campaigns.csv` | 20 | One row per campaign found, kept or superseded |
 | `timeseries_s1.csv.gz` | 28986 | Time series of scenario `s1`, one row per simulation step and per run |
-| `timeseries_s1_icc.csv.gz` | 258955 | Time series of scenario `s1_icc`, one row per simulation step and per run |
+| `timeseries_s1_dense.csv.gz` | 258955 | Time series of scenario `s1_dense`, one row per simulation step and per run |
 | `timeseries_s6.csv.gz` | 377877 | Time series of scenario `s6`, one row per simulation step and per run |
 | `messages.csv.gz` | 834864 | Radio trace: one row per V2X message and per recipient |
 | `steps.csv.gz` | 696780 | One row per exchange step with Simu5G |
@@ -67,7 +70,7 @@ and units are given in English in [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md).
 | Scenario | Runs |
 |---|---|
 | `s1` | 60 |
-| `s1_icc` | 70 |
+| `s1_dense` | 70 |
 | `s6` | 651 |
 
 Only valid runs are included: runs discarded by the campaign runner (non-compliant start, simulator failure)
@@ -77,23 +80,23 @@ are counted in `campaigns.csv` (`runs_discarded`) but not included.
 
 | Campaign | Date | Runs kept | Discarded | Code version | Kept |
 |---|---|---|---|---|---|
-| `article1_s1_icc` | 20261225_1830 | 0 | 1 | 2c988d5cc1c9 | no (another run of the same campaign is kept) |
-| `article1_s1_icc` | 20261226_1811 | 70 | 0 | 2c988d5cc1c9 | yes |
-| `article1_s6_limite_pid` | 20261225_1414 | 30 | 0 | 2c988d5cc1c9 | yes |
-| `article1_s6_pas` | 20261225_1429 | 30 | 0 | 2c988d5cc1c9 | yes |
-| `article1_s6_pid_controle` | 20261225_1208 | 0 | 0 | 4ca5b2128240 | no (another run of the same campaign is kept) |
-| `article1_s6_pid_controle` | 20261225_1243 | 0 | 0 | 107e0e817e90 | no (another run of the same campaign is kept) |
-| `article1_s6_pid_controle` | 20261225_1342 | 1 | 0 | 2c988d5cc1c9 | yes |
-| `article1_s6_puissance` | 20261225_1535 | 100 | 0 | 2c988d5cc1c9 | yes |
-| `article1_s6_v2x` | 20261225_1209 | 0 | 0 | 4ca5b2128240 | no (another run of the same campaign is kept) |
-| `article1_s6_v2x` | 20261225_1244 | 0 | 0 | 107e0e817e90 | no (another run of the same campaign is kept) |
-| `article1_s6_v2x` | 20261225_1343 | 30 | 0 | 2c988d5cc1c9 | yes |
-| `article1_s6_v2x_pid` | 20261225_1358 | 30 | 0 | 2c988d5cc1c9 | yes |
+| `s1_dense` | 20261225_1830 | 0 | 1 | 2c988d5cc1c9 | no (another run of the same campaign is kept) |
+| `s1_dense` | 20261226_1811 | 70 | 0 | 2c988d5cc1c9 | yes |
+| `s6_limite_pid` | 20261225_1414 | 30 | 0 | 2c988d5cc1c9 | yes |
+| `s6_pas` | 20261225_1429 | 30 | 0 | 2c988d5cc1c9 | yes |
+| `s6_pid_controle` | 20261225_1208 | 0 | 0 | 4ca5b2128240 | no (another run of the same campaign is kept) |
+| `s6_pid_controle` | 20261225_1243 | 0 | 0 | 107e0e817e90 | no (another run of the same campaign is kept) |
+| `s6_pid_controle` | 20261225_1342 | 1 | 0 | 2c988d5cc1c9 | yes |
+| `s6_puissance` | 20261225_1535 | 100 | 0 | 2c988d5cc1c9 | yes |
+| `s6_v2x` | 20261225_1209 | 0 | 0 | 4ca5b2128240 | no (another run of the same campaign is kept) |
+| `s6_v2x` | 20261225_1244 | 0 | 0 | 107e0e817e90 | no (another run of the same campaign is kept) |
+| `s6_v2x` | 20261225_1343 | 30 | 0 | 2c988d5cc1c9 | yes |
+| `s6_v2x_pid` | 20261225_1358 | 30 | 0 | 2c988d5cc1c9 | yes |
 | `multimodal_s6_v2x` | 20261225_1247 | 0 | 0 | 711931db4f0f | no (multimodal pilot, kept apart (sensor recordings not included)) |
 | `multimodal_s6_v2x` | 20261225_1248 | 0 | 1 | 2c988d5cc1c9 | no (multimodal pilot, kept apart (sensor recordings not included)) |
-| `nuit_s6_cadence_vam` | 20261225_1628 | 0 | 1 | 2c988d5cc1c9 | no (another run of the same campaign is kept) |
-| `nuit_s6_cadence_vam` | 20261226_1440 | 400 | 0 | 2c988d5cc1c9 | yes |
-| `repetition_denm` | 20261225_1503 | 60 | 0 | 2c988d5cc1c9 | yes |
+| `s6_cadence_vam` | 20261225_1628 | 0 | 1 | 2c988d5cc1c9 | no (another run of the same campaign is kept) |
+| `s6_cadence_vam` | 20261226_1440 | 400 | 0 | 2c988d5cc1c9 | yes |
+| `s1_repetition_denm` | 20261225_1503 | 60 | 0 | 2c988d5cc1c9 | yes |
 | `s6_vam` | 20261225_1448 | 30 | 0 | 2c988d5cc1c9 | yes |
 | `test_capteurs` | 20261225_1235 | 0 | 0 | 4ca5b2128240 | no (technical test) |
 | `test_capteurs` | 20261225_1242 | 0 | 0 | 4ca5b2128240 | no (technical test) |
@@ -108,7 +111,7 @@ are counted in `campaigns.csv` (`runs_discarded`) but not included.
 
 `run_id`, `t_s`, `x_vehicule_A`, `y_vehicule_A`, `v_vehicule_A_ms`, `x_vehicule_B`, `y_vehicule_B`, `v_vehicule_B_ms`, `dist_vehicule_A_vehicule_B_m`, `freinage`, `nb_denm`, `nb_denm_recus`, `nb_collisions`
 
-**timeseries_s1_icc.csv.gz**
+**timeseries_s1_dense.csv.gz**
 
 `run_id`, `t_s`, `x_ego`, `y_ego`, `v_ego_ms`, `x_vehicule_1`, `y_vehicule_1`, `v_vehicule_1_ms`, `ecart_min_m`, `evenement`, `nb_collisions`, `x_vehicule_2`, `y_vehicule_2`, `v_vehicule_2_ms`, `x_vehicule_3`, `y_vehicule_3`, `v_vehicule_3_ms`, `x_vehicule_4`, `y_vehicule_4`, `v_vehicule_4_ms`, `x_vehicule_5`, `y_vehicule_5`, `v_vehicule_5_ms`, `x_vehicule_6`, `y_vehicule_6`, `v_vehicule_6_ms`, `x_vehicule_7`, `y_vehicule_7`, `v_vehicule_7_ms`, `x_vehicule_8`, `y_vehicule_8`, `v_vehicule_8_ms`, `x_vehicule_9`, `y_vehicule_9`, `v_vehicule_9_ms`, `x_vehicule_10`, `y_vehicule_10`, `v_vehicule_10_ms`, `x_vehicule_11`, `y_vehicule_11`, `v_vehicule_11_ms`, `x_vehicule_12`, `y_vehicule_12`, `v_vehicule_12_ms`, `x_vehicule_13`, `y_vehicule_13`, `v_vehicule_13_ms`, `x_vehicule_14`, `y_vehicule_14`, `v_vehicule_14_ms`, `x_vehicule_15`, `y_vehicule_15`, `v_vehicule_15_ms`, `x_vehicule_16`, `y_vehicule_16`, `v_vehicule_16_ms`, `x_vehicule_17`, `y_vehicule_17`, `v_vehicule_17_ms`, `x_vehicule_18`, `y_vehicule_18`, `v_vehicule_18_ms`, `x_vehicule_19`, `y_vehicule_19`, `v_vehicule_19_ms`, `x_vehicule_20`, `y_vehicule_20`, `v_vehicule_20_ms`, `x_vehicule_21`, `y_vehicule_21`, `v_vehicule_21_ms`, `x_vehicule_22`, `y_vehicule_22`, `v_vehicule_22_ms`, `x_vehicule_23`, `y_vehicule_23`, `v_vehicule_23_ms`, `x_vehicule_24`, `y_vehicule_24`, `v_vehicule_24_ms`, `x_vehicule_25`, `y_vehicule_25`, `v_vehicule_25_ms`, `x_vehicule_26`, `y_vehicule_26`, `v_vehicule_26_ms`, `x_vehicule_27`, `y_vehicule_27`, `v_vehicule_27_ms`, `x_vehicule_28`, `y_vehicule_28`, `v_vehicule_28_ms`, `x_vehicule_29`, `y_vehicule_29`, `v_vehicule_29_ms`, `x_vehicule_30`, `y_vehicule_30`, `v_vehicule_30_ms`, `x_vehicule_31`, `y_vehicule_31`, `v_vehicule_31_ms`, `x_vehicule_32`, `y_vehicule_32`, `v_vehicule_32_ms`, `x_vehicule_33`, `y_vehicule_33`, `v_vehicule_33_ms`, `x_vehicule_34`, `y_vehicule_34`, `v_vehicule_34_ms`, `x_vehicule_35`, `y_vehicule_35`, `v_vehicule_35_ms`, `x_vehicule_36`, `y_vehicule_36`, `v_vehicule_36_ms`, `x_vehicule_37`, `y_vehicule_37`, `v_vehicule_37_ms`, `x_vehicule_38`, `y_vehicule_38`, `v_vehicule_38_ms`
 
@@ -130,9 +133,9 @@ are counted in `campaigns.csv` (`runs_discarded`) but not included.
   commit belongs to the CaRoS-V2X platform repository, which is not public yet.
 - Message contents and the per-message radio trace are available for 751 of 781 runs. The other 30
   are the reference runs without V2X (`reseau` = `aucun`, case `sans_v2x` of the campaigns
-  `article1_s6_v2x`, `article1_s6_v2x_pid` and `s6_vam`): no message is exchanged in these runs.
+  `s6_v2x`, `s6_v2x_pid` and `s6_vam`): no message is exchanged in these runs.
 - Radio traces are stored under the run label only: when a label was reused, the latest trace is the one kept.
-- For the 60 runs of the campaign `repetition_denm`, the run label is rebuilt from campaign, case and
+- For the 60 runs of the campaign `s1_repetition_denm`, the run label is rebuilt from campaign, case and
   run number (`label_source`).
 - Two columns of `runs.csv` are empty for all runs, because only valid runs are included: `motif`
   (reason for discarding a run) and `simu5g_panne` (Simu5G failure).

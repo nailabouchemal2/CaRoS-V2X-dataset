@@ -12,7 +12,7 @@ authors:
     given-names: Naila
     affiliation: "LyRIDS, ECE Engineering School, Paris, France"
     orcid: "https://orcid.org/0000-0001-8294-9276"
-version: "3"
+version: "3.1"
 date-released: "2027-01-01"
 license: CC-BY-4.0
 repository-code: "https://github.com/nailabouchemal2/CaRoS-V2X-dataset"

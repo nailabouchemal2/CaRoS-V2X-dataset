@@ -1,0 +1,36 @@
+Campagne « s1_repetition_denm » — 25/12/2026 15:35
+Dossier : ~/carosv2x/boucle_fermee/resultats/campagnes/s1_repetition_denm_20261225_1503
+
+=== sans_repetition — un seul DENM par événement
+  réglages : {'denm.repetition_interval': 0} ; réseau simu5g, configuration Radio_Limite
+  essais valides : 20 ; écartés : 0
+  collisions : 5 sur 20 (25 %) ; vitesse du suiveur au choc 50.0 km/h en moyenne, vitesse de rapprochement 50.0 km/h
+  écart final quand il n'y a pas collision : moyenne 15.5 m, écart-type 0.59 m, minimum 14.8 m
+  DENM reçu par le suiveur : 15 sur 20 (75 %)
+    reçu à la 1re émission : 15 essai(s)
+    reçu en moyenne 320 ms après le freinage (maximum 350 ms) ; délai radio moyen 15.5 ms
+  radio : 86 % des CAM reçus en moyenne ; délai radio moyen des CAM 15.3 ms
+  écart au freinage : moyenne 20.9 m, écart-type 0.30 m  (contrôle du départ)
+
+=== repetition_1s — DENM répété toutes les secondes
+  réglages : {'denm.repetition_interval': 1.0} ; réseau simu5g, configuration Radio_Limite
+  essais valides : 20 ; écartés : 0
+  collisions : 3 sur 20 (15 %) ; vitesse du suiveur au choc 35.5 km/h en moyenne, vitesse de rapprochement 35.5 km/h
+  écart final quand il n'y a pas collision : moyenne 15.6 m, écart-type 0.58 m, minimum 14.7 m
+  DENM reçu par le suiveur : 20 sur 20 (100 %)
+    reçu à la 1re émission : 17 essai(s), 2e émission : 2 essai(s), 3e émission : 1 essai(s)
+    reçu en moyenne 510 ms après le freinage (maximum 2300 ms) ; délai radio moyen 15.7 ms
+  radio : 81 % des CAM reçus en moyenne ; délai radio moyen des CAM 15.2 ms
+  écart au freinage : moyenne 20.9 m, écart-type 0.34 m  (contrôle du départ)
+
+=== repetition_100ms — DENM répété toutes les 100 ms
+  réglages : {'denm.repetition_interval': 0.1} ; réseau simu5g, configuration Radio_Limite
+  essais valides : 20 ; écartés : 0
+  collisions : 1 sur 20 (5 %) ; vitesse du suiveur au choc 26.1 km/h en moyenne, vitesse de rapprochement 26.1 km/h
+  écart final quand il n'y a pas collision : moyenne 15.0 m, écart-type 0.92 m, minimum 12.8 m
+  DENM reçu par le suiveur : 20 sur 20 (100 %)
+    reçu à la 1re émission : 14 essai(s), 2e émission : 4 essai(s), 3e émission : 1 essai(s), 11e émission : 1 essai(s)
+    reçu en moyenne 392 ms après le freinage (maximum 1350 ms) ; délai radio moyen 15.6 ms
+  radio : 83 % des CAM reçus en moyenne ; délai radio moyen des CAM 15.3 ms
+  écart au freinage : moyenne 20.8 m, écart-type 0.22 m  (contrôle du départ)
+

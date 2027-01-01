@@ -8,7 +8,7 @@ Conventions:
 - `taux` columns are percentages (0 to 100).
 - Unless stated otherwise, times in `_ms` are counted from the scenario event (`t_evenement_s`), and times in `_s` are simulation time since the start of the run.
 - An empty cell means "not applicable to this scenario" or "did not happen in this run" (for example no collision).
-- The column **Scen.** lists the scenarios in which the column is filled: `s1`, `icc` (`s1_icc`), `s6`.
+- The column **Scen.** lists the scenarios in which the column is filled: `s1`, `dense` (`s1_dense`), `s6`.
 - Message counters: `emis` = sent, `recus` = received, `attendus` = expected receptions (one per message and per recipient), `perdus` = lost. Received counts are per recipient, so they can exceed sent counts when several stations listen.
 
 ## runs.csv
@@ -23,7 +23,7 @@ Conventions:
 | `cas` | all | Case (setting variant) within the campaign |
 | `essai` | all | Run number within the case |
 | `graine` | all | Random seed of the run |
-| `scenario` | all | Scenario: `s1`, `s1_icc` or `s6` |
+| `scenario` | all | Scenario: `s1`, `s1_dense` or `s6` |
 | `etiquette` | all | Run label used by the platform (equal to `run_id`) |
 | `reseau` | all | Network model: `simu5g` (Simu5G radio) or `aucun` (no V2X, reference runs) |
 | `code_commit` | all | Git commit of the platform code |
@@ -35,13 +35,13 @@ Conventions:
 
 | Column | Scen. | Meaning |
 |---|---|---|
-| `t0_simulation_s` | icc, s6 | Simulation clock value at the start of the run |
-| `duree_s` | icc, s6 | Simulated duration of the run |
+| `t0_simulation_s` | dense, s6 | Simulation clock value at the start of the run |
+| `duree_s` | dense, s6 | Simulated duration of the run |
 | `duree_reelle_s` | all | Wall-clock duration of the run |
-| `depart_conforme` | icc, s6 | Vehicles started as specified by the scenario |
-| `depart_verifie` | icc, s6 | The start condition was checked |
+| `depart_conforme` | dense, s6 | Vehicles started as specified by the scenario |
+| `depart_verifie` | dense, s6 | The start condition was checked |
 | `depart_decalage_s` | s1 | Offset between the starts of the two vehicles |
-| `evenement_declenche` | icc, s6 | The scenario event was triggered |
+| `evenement_declenche` | dense, s6 | The scenario event was triggered |
 | `t_evenement_s` | s6 | Time of the scenario event (pedestrian starts crossing) |
 | `pas_sautes` | all | Simulation steps skipped by the platform |
 
@@ -50,17 +50,17 @@ Conventions:
 | Column | Scen. | Meaning |
 |---|---|---|
 | `collision` | all | A collision occurred |
-| `aucune_collision` | icc | No collision during the run |
-| `collision_evitee` | icc, s6 | The collision was avoided |
+| `aucune_collision` | dense | No collision during the run |
+| `collision_evitee` | dense, s6 | The collision was avoided |
 | `t_collision_ms` | s6 | Time of the collision |
 | `vitesse_impact_kmh` | s1, s6 | Speed at impact |
 | `vitesse_relative_impact_kmh` | s1 | Relative speed of the two vehicles at impact |
 | `distance_min_m` | s1, s6 | Minimum distance between the two actors during the run |
-| `passage_dangereux` | icc, s6 | The vehicle passed close to the other actor without collision |
+| `passage_dangereux` | dense, s6 | The vehicle passed close to the other actor without collision |
 | `passage_ms` | s6 | Time at which the vehicle passed the crossing point |
 | `vitesse_au_passage_kmh` | s6 | Vehicle speed when passing |
 | `ecart_lateral_au_passage_m` | s6 | Lateral gap to the pedestrian when passing |
-| `ecart_min_vehicules_m` | icc | Minimum gap between any two vehicles |
+| `ecart_min_vehicules_m` | dense | Minimum gap between any two vehicles |
 | `ecart_au_freinage_m` | s1 | Gap between the two vehicles when the emergency braking starts |
 | `ecart_final_m` | s1 | Gap between the two vehicles at the end of the run |
 
@@ -68,7 +68,7 @@ Conventions:
 
 | Column | Scen. | Meaning |
 |---|---|---|
-| `freinage_decide` | icc, s6 | A braking decision was taken |
+| `freinage_decide` | dense, s6 | A braking decision was taken |
 | `decision_ms` | s1, s6 | Time of the braking decision |
 | `latence_alerte_ms` | s6 | Delay between the VAM that triggered the decision and the decision |
 | `marge_a_la_decision_s` | s6 | Time margin remaining before the conflict point when the decision is taken |
@@ -77,15 +77,15 @@ Conventions:
 | `distance_a_la_ligne_m` | s6 | Distance to the crossing line when the event is triggered |
 | `vitesse_au_declenchement_kmh` | s6 | Vehicle speed when the event is triggered |
 | `ralentit_ms` | s1 | Time at which the following vehicle starts slowing down |
-| `pieton_alerte` | icc, s6 | The pedestrian application raised an alert |
+| `pieton_alerte` | dense, s6 | The pedestrian application raised an alert |
 | `alerte_pieton_ms` | s6 | Time of the pedestrian alert |
-| `pieton_arrete` | icc, s6 | The pedestrian stopped in reaction to the alert |
+| `pieton_arrete` | dense, s6 | The pedestrian stopped in reaction to the alert |
 
 ### V2X indicators seen by the ITS stations
 
 | Column | Scen. | Meaning |
 |---|---|---|
-| `cam_emis`, `cam_recus` | icc, s6 | CAM sent and received |
+| `cam_emis`, `cam_recus` | dense, s6 | CAM sent and received |
 | `cam_taux_reception` | all | CAM reception rate |
 | `cam_delai_moyen_ms` | all | Mean CAM delivery delay |
 | `cam_premier_apres_evenement_ms` | s6 | First CAM received after the event |
@@ -93,11 +93,11 @@ Conventions:
 | `vam_taux_reception` | s6 | VAM reception rate |
 | `vam_delai_moyen_ms` | s6 | Mean VAM delivery delay |
 | `vam_premier_apres_evenement_ms` | s6 | First VAM received after the event |
-| `denm_emis`, `denm_recus` | icc | DENM sent and received |
-| `denm_taux_reception` | icc | DENM reception rate |
-| `denm_delai_moyen_ms` | icc | Mean DENM delivery delay |
-| `denm_evenements` | icc | Number of distinct DENM events |
-| `denm_radio_perdus` | s1, icc | DENM lost on the radio link |
+| `denm_emis`, `denm_recus` | dense | DENM sent and received |
+| `denm_taux_reception` | dense | DENM reception rate |
+| `denm_delai_moyen_ms` | dense | Mean DENM delivery delay |
+| `denm_evenements` | dense | Number of distinct DENM events |
+| `denm_radio_perdus` | s1, dense | DENM lost on the radio link |
 | `denm_emis_ms` | s1 | Time of the first DENM emission |
 | `denm_repetitions` | s1 | Number of DENM repetitions |
 | `denm_recu` | s1 | The DENM was received by the following vehicle |
@@ -109,27 +109,27 @@ Conventions:
 
 | Column | Scen. | Meaning |
 |---|---|---|
-| `radio_cam_emis`, `radio_cam_attendus`, `radio_cam_recus`, `radio_cam_perdus` | icc, s6 | CAM sent, expected receptions, received, lost |
-| `radio_cam_delai_moyen_ms`, `radio_cam_delai_max_ms` | icc, s6 | Mean and maximum CAM radio delay |
+| `radio_cam_emis`, `radio_cam_attendus`, `radio_cam_recus`, `radio_cam_perdus` | dense, s6 | CAM sent, expected receptions, received, lost |
+| `radio_cam_delai_moyen_ms`, `radio_cam_delai_max_ms` | dense, s6 | Mean and maximum CAM radio delay |
 | `radio_vam_emis`, `radio_vam_attendus`, `radio_vam_recus`, `radio_vam_perdus` | s6 | Same counters for VAM |
 | `radio_vam_delai_moyen_ms`, `radio_vam_delai_max_ms` | s6 | Mean and maximum VAM radio delay |
-| `radio_denm_emis`, `radio_denm_attendus`, `radio_denm_recus`, `radio_denm_perdus` | icc | Same counters for DENM |
-| `radio_denm_delai_moyen_ms`, `radio_denm_delai_max_ms` | icc | Mean and maximum DENM radio delay |
+| `radio_denm_emis`, `radio_denm_attendus`, `radio_denm_recus`, `radio_denm_perdus` | dense | Same counters for DENM |
+| `radio_denm_delai_moyen_ms`, `radio_denm_delai_max_ms` | dense | Mean and maximum DENM radio delay |
 
 ### Co-simulation indicators (exchange with Simu5G)
 
 | Column | Scen. | Meaning |
 |---|---|---|
-| `simu5g_pas` | icc, s6 | Number of exchange steps with Simu5G |
-| `simu5g_pas_sautes` | icc, s6 | Exchange steps skipped |
+| `simu5g_pas` | dense, s6 | Number of exchange steps with Simu5G |
+| `simu5g_pas_sautes` | dense, s6 | Exchange steps skipped |
 | `simu5g_panne` | none | Simu5G failure (empty: no failure in the included runs) |
-| `simu5g_debut_radio` | icc, s6 | When the radio exchange starts (`depart` = at vehicle start) |
-| `simu5g_echange_moyen_ms` | icc, s6 | Mean wall-clock duration of one exchange |
-| `simu5g_age_pos_moyen_ms`, `simu5g_age_pos_max_ms` | icc, s6 | Mean and maximum age of the positions used by Simu5G |
-| `simu5g_age_pos_n` | icc, s6 | Number of position samples measured |
-| `simu5g_age_pos_en_retard` | icc, s6 | Number of position samples counted as late |
+| `simu5g_debut_radio` | dense, s6 | When the radio exchange starts (`depart` = at vehicle start) |
+| `simu5g_echange_moyen_ms` | dense, s6 | Mean wall-clock duration of one exchange |
+| `simu5g_age_pos_moyen_ms`, `simu5g_age_pos_max_ms` | dense, s6 | Mean and maximum age of the positions used by Simu5G |
+| `simu5g_age_pos_n` | dense, s6 | Number of position samples measured |
+| `simu5g_age_pos_en_retard` | dense, s6 | Number of position samples counted as late |
 
-### Load and scale (scenario `s1_icc` only)
+### Load and scale (scenario `s1_dense` only)
 
 | Column | Meaning |
 |---|---|
@@ -178,13 +178,13 @@ One row per simulation step and per run.
 | `x_<actor>`, `y_<actor>` | Position of the actor in the CARLA map frame, in metres |
 | `v_<actor>_ms` | Speed of the actor, in m/s |
 | `dist_<a>_<b>_m` | Distance between the two actors |
-| `ecart_min_m` | Minimum gap between vehicles at this step (`s1_icc`) |
+| `ecart_min_m` | Minimum gap between vehicles at this step (`s1_dense`) |
 | `freinage` | Braking in progress (`s1`) |
-| `evenement` | Scenario event active (`s1_icc`, `s6`) |
+| `evenement` | Scenario event active (`s1_dense`, `s6`) |
 | `nb_denm`, `nb_denm_recus` | Cumulated DENM sent and received (`s1`) |
 | `nb_collisions` | Cumulated number of collisions |
 
-Actors: `vehicule_A` (emitter) and `vehicule_B` (follower) in `s1`; `ego` and `vehicule_1` to `vehicule_38` in `s1_icc` (columns of absent vehicles are empty); `ego` and `pieton` (pedestrian) in `s6`.
+Actors: `vehicule_A` (emitter) and `vehicule_B` (follower) in `s1`; `ego` and `vehicule_1` to `vehicule_38` in `s1_dense` (columns of absent vehicles are empty); `ego` and `pieton` (pedestrian) in `s6`.
 
 ## messages.csv.gz
 
