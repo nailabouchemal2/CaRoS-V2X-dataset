@@ -26,8 +26,9 @@ All runs use the CARLA map `Town01`. The simulation step is 50 ms, except in the
 | `s1_icc` | Emergency Brake Warning, dense traffic | `ego` at 30 km/h and 1 to 38 other vehicles, 180 s | All vehicles send CAM (400 bytes) and DENM (500 bytes); load and radio quality are varied |
 | `s6` | Vulnerable road user protection | `ego` at 50 km/h, one pedestrian (`pieton`) | The pedestrian crosses ahead of the vehicle and sends VAM (300 bytes); the vehicle decides to brake from the VAM it receives |
 
-Software versions: CARLA 0.9.16, ROS 2 (distribution: TO BE COMPLETED), OMNeT++ 6.3.0, INET 4.5.4,
-Simu5G 1.4.1. The exact scenario settings of every case are in `campaigns/` (`.yaml`).
+Software versions: CARLA 0.9.16 with its ROS bridge, ROS 2 Humble and Python 3.10 (Ubuntu 22.04
+under WSL 2, on a Windows 11 host), OMNeT++ 6.3.0, INET 4.5.4 and Simu5G 1.4.1. The exact scenario
+settings of every case are in `campaigns/` (`.yaml`).
 
 What each kept campaign varies:
 
