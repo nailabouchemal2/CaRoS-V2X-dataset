@@ -1,9 +1,47 @@
 # CaRoS-V2X simulation dataset
 
-Generated on 2026-12-27 by `construire_dataset.py` from the campaign results of the CaRoS-V2X
-closed-loop co-simulation platform (CARLA – ROS 2 – Simu5G).
+**Version 3** — generated on 2026-12-27 by `construire_dataset.py` (script of the CaRoS-V2X platform,
+not included here) from the campaign results of the CaRoS-V2X closed-loop co-simulation platform
+(CARLA – ROS 2 – Simu5G).
 
 All data are simulated. No real vehicle, person or location is involved.
+
+- **Author:** Naila Bouchemal, LyRIDS, ECE Engineering School, Paris, France — ORCID [0000-0001-8294-9276](https://orcid.org/0000-0001-8294-9276)
+- **License:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE)
+- **How to cite:** see [`CITATION.cff`](CITATION.cff)
+- **Column meanings and units:** see [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md)
+
+## Platform and scenarios
+
+The platform couples three simulators in closed loop: CARLA (vehicles, pedestrians, sensors, map),
+ROS 2 (one ETSI ITS station per actor, decision and control applications) and Simu5G on OMNeT++
+(radio link). What a station receives over the radio changes what the vehicle does.
+
+All runs use the CARLA map `Town01`. The simulation step is 50 ms, except in the campaign
+`article1_s6_pas`, which compares 50, 20 and 10 ms.
+
+| Scenario | Name | Actors | What happens |
+|---|---|---|---|
+| `s1` | Emergency Brake Warning | `vehicule_A` (emitter), `vehicule_B` (follower), 50 km/h | A brakes hard and sends a DENM; B brakes when it receives it |
+| `s1_icc` | Emergency Brake Warning, dense traffic | `ego` at 30 km/h and 1 to 38 other vehicles, 180 s | All vehicles send CAM (400 bytes) and DENM (500 bytes); load and radio quality are varied |
+| `s6` | Vulnerable road user protection | `ego` at 50 km/h, one pedestrian (`pieton`) | The pedestrian crosses ahead of the vehicle and sends VAM (300 bytes); the vehicle decides to brake from the VAM it receives |
+
+Software versions: CARLA 0.9.16, ROS 2 (distribution: TO BE COMPLETED), OMNeT++ 6.3.0, INET 4.5.4,
+Simu5G 1.4.1. The exact scenario settings of every case are in `campaigns/` (`.yaml`).
+
+What each kept campaign varies:
+
+| Campaign | Scenario | Varied setting (cases) |
+|---|---|---|
+| `article1_s1_icc` | `s1_icc` | Number of other vehicles (1, 4, 9, 19, 38) and channel quality (CQI 4, 7, 10, adaptive) |
+| `repetition_denm` | `s1` | DENM repetition: none, every 1 s, every 100 ms |
+| `article1_s6_v2x`, `s6_vam` | `s6` | Without V2X, VAM on the default radio, VAM on a degraded radio |
+| `article1_s6_v2x_pid` | `s6` | Same three cases, braking applied through the speed controller (PID) |
+| `article1_s6_limite_pid` | `s6` | Degraded radio, braking through the speed controller |
+| `article1_s6_pid_controle` | `s6` | Single control run on the default radio |
+| `article1_s6_puissance` | `s6` | Transmit power: 26, 18, 14, 7 and 4 dBm |
+| `article1_s6_pas` | `s6` | Simulation step: 50, 20 and 10 ms |
+| `nuit_s6_cadence_vam` | `s6` | VAM period (1 s, 500 ms, 200 ms, 100 ms) on a degraded radio, and 1 s on the default radio |
 
 ## Content
 
@@ -20,7 +58,8 @@ All data are simulated. No real vehicle, person or location is involved.
 | `message_contents.jsonl.gz` | 148268 | Full content of each emitted V2X message (CAM, DENM, VAM), one JSON object per line; `id` matches `messages.csv.gz` |
 | `campaigns/` | | Scenario files (`.yaml`), summary and code version (`version.json`) of each kept campaign |
 
-`run_id` links all tables. Column names are in French, as produced by the platform.
+`run_id` links all tables. Column names are in French, as produced by the platform; their meaning
+and units are given in English in [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md).
 
 ## Runs per scenario
 
@@ -86,11 +125,17 @@ are counted in `campaigns.csv` (`runs_discarded`) but not included.
 
 ## Known limitations
 
-- The version of the platform code (Git commit) is given per campaign when it was recorded (`code_commit`); otherwise the campaign date is the only link to it.
-- Message contents are available for 751 of 781 runs.
+- The platform code is identified by its Git commit (`code_commit`, the same for all 781 runs). This
+  commit belongs to the CaRoS-V2X platform repository, which is not public yet.
+- Message contents and the per-message radio trace are available for 751 of 781 runs. The other 30
+  are the reference runs without V2X (`reseau` = `aucun`, case `sans_v2x` of the campaigns
+  `article1_s6_v2x`, `article1_s6_v2x_pid` and `s6_vam`): no message is exchanged in these runs.
 - Radio traces are stored under the run label only: when a label was reused, the latest trace is the one kept.
-- A per-message radio trace exists for 751 of 781 runs. Earlier campaigns were run before the platform
-  recorded it; their radio indicators are available as aggregates in `runs.csv` and in the summaries.
-- For the earliest campaign format, the run label is rebuilt from campaign, case and run number (`label_source`).
+- For the 60 runs of the campaign `repetition_denm`, the run label is rebuilt from campaign, case and
+  run number (`label_source`).
+- Two columns of `runs.csv` are empty for all runs, because only valid runs are included: `motif`
+  (reason for discarding a run) and `simu5g_panne` (Simu5G failure).
+- Latitudes and longitudes in the message contents come from the synthetic georeference of the CARLA
+  map (values close to zero). They are not real-world positions.
 - Runs outside campaigns (manual tests) and screen-capture campaigns are not included.
-- Column meanings and units are those of the platform; a data dictionary remains to be written.
+- Sensor recordings (multimodal pilot) are not included.
